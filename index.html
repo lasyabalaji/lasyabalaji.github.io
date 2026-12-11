@@ -11,7 +11,7 @@
 <style>
   :root{
     --bg:#0B0E14;
-    --bg-alt:#12161F; 
+    --bg-alt:#12161F;
     --card:#151A24;
     --ink:#EDEEF2;
     --ink-soft:#9099AC;
@@ -131,6 +131,8 @@
   }
   .project-card h3{font-size:1.02rem; font-family:'Inter',sans-serif; font-weight:600;}
   .project-card p{color:var(--ink-soft); font-size:0.9rem; margin-top:10px; flex:1;}
+  .project-stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .project-stats span{font-size:0.76rem; padding:3px 9px; border-radius:4px; background:rgba(74,111,224,0.08); color:var(--ink); border:1px solid var(--line);}
   .project-tech{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
   .project-tech span{font-size:0.76rem; padding:3px 9px; border-radius:4px; background:var(--accent-soft); color:var(--accent);}
   .project-links{margin-top:16px; display:flex; gap:10px;}
@@ -180,8 +182,8 @@
         <p style="margin-top:14px; font-size:0.85rem; color:var(--accent);">Available January 2027 for Co-op or Internship</p>
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="SREELASYABALAJI_RESUME.pdf" class="btn btn-outline" target="_blank">View Resume</a>
-          <a href="SREELASYABALAJI_RESUME.pdf" class="btn btn-outline" download>Download</a>
+          <a href="SREE_LASYA_BALAJI_RESUME.pdf" class="btn btn-outline" target="_blank">View Resume</a>
+          <a href="SREE_LASYA_BALAJI_RESUME.pdf" class="btn btn-outline" download>Download</a>
         </div>
         <div class="social-links">
           <a href="https://www.linkedin.com/in/sree-lasya-balaji-a0542826a/" target="_blank" aria-label="LinkedIn">in</a>
@@ -279,6 +281,8 @@
           <span class="skill-tag">Naïve Bayes</span>
           <span class="skill-tag">Random Forest</span>
           <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">Federated Learning</span>
           <span class="skill-tag">Computer Vision</span>
           <span class="skill-tag">OpenCV</span>
         </div>
@@ -295,8 +299,8 @@
         <h3>Tools &amp; Practices</h3>
         <div class="skill-tags">
           <span class="skill-tag">Git/GitHub</span>
+          <span class="skill-tag">Docker/Docker Compose</span>
           <span class="skill-tag">Linux/Terminal</span>
-          <span class="skill-tag">Modular Python Development</span>
           <span class="skill-tag">Agile/Scrum</span>
         </div>
       </div>
@@ -369,8 +373,19 @@
     <h2 class="section-title">Projects</h2>
     <div class="projects-grid">
       <div class="project-card">
+        <h3>Federated Learning for Tumor Detection Across Mock Hospitals</h3>
+        <p>End-to-end federated learning system simulating 4 hospitals training a shared tumor-detection model on medical imaging data (PathMNIST, ~100k colon tissue images) without sharing patient data. Designed three hospital data-partitioning strategies (IID, label-skew, size-skew) and implemented privacy-preserving per-channel pixel standardization to stabilize training across heterogeneous splits. Implemented FedAvg and FedProx from scratch in NumPy, validated with unit tests, and built the distributed systems layer — a TCP server, hospital clients, and custom message protocol — containerized with Docker Compose. Fixed a model collapsing to predicting "not tumor" for every image, raising F1 from 0 to 0.374; FedAvg matched or outperformed FedProx on uneven hospital data (test F1 0.67 vs. 0.63).</p>
+        <div class="project-tech">
+          <span>Python</span><span>NumPy</span><span>Federated Learning</span><span>Docker Compose</span>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank">Code</a>
+        </div>
+        <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">CS 5100 Foundations of AI · Northeastern University</span>
+      </div>
+      <div class="project-card">
         <h3>University Budget Management System (UBMS)</h3>
-        <p>Full-stack application with a 23-table relational schema in MySQL 8 (5 stored procedures, 4 user-defined functions, 5 triggers, 2 scheduled events) automating financial workflows and enforcing data integrity. Built a FastAPI backend with 6 role-based routers serving 5 user roles (Finance Officer, Admin, Dean, Registrar, Student), each with tailored dashboards in Next.js 14/React/TypeScript consuming live REST data, with request validation and role-based access control enforced at the API layer.</p>
+        <p>Full-stack data pipeline and application with a 23-table relational schema in MySQL 8 (5 stored procedures, 4 user-defined functions, 5 triggers, 2 scheduled events) automating financial workflows and enforcing data integrity. Built a FastAPI backend with 6 role-based routers serving 5 user roles (Finance Officer, Admin, Dean, Registrar, Student), each with tailored dashboards in Next.js 14/React/TypeScript consuming live REST data, with request validation and role-based access control enforced at the API layer.</p>
         <div class="project-tech">
           <span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>MySQL</span><span>REST APIs</span>
         </div>
@@ -380,8 +395,11 @@
         <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">Feb 2026 – Apr 2026 · Northeastern University</span>
       </div>
       <div class="project-card">
-        <h3>Road Safety Image Enhancement (OpenCV)</h3>
-        <p>Django web application integrating real-time object detection with image enhancement for rain, haze, and fog conditions, applying Dark Channel Prior for haze removal, guided filtering for transmission refinement, and CNN-based parameter tuning for adaptive color and brightness restoration. Benchmarked enhancement techniques against PSNR/SSIM metrics to identify the most reliable method for downstream object detection — published in two peer-reviewed journals.</p>
+        <h3>Road Safety Image Enhancement (OpenCV) — Published Research</h3>
+        <p>Django web application integrating real-time object detection with an image-enhancement pipeline (Dark Channel Prior, Guided Filtering, CNN-based parameter tuning) to restore visibility in rain, haze, and fog. Benchmarked the proposed hybrid dehazing method against Dark Channel Prior, Color Attenuation Prior, and DehazeNet on the RESIDE dataset (4,000 train / 1,000 test pairs), achieving <strong style="color:var(--ink);">22.5 dB PSNR and 0.89 SSIM</strong> — the best of all compared methods. The proposed guided filter also reached <strong style="color:var(--ink);">99% transmission-map accuracy</strong> at the lowest processing time among 4 filtering methods, and the full pipeline achieved <strong style="color:var(--ink);">97.3% classification accuracy</strong> (hazy vs. clear) on a 1,000-image test set. Findings published in two peer-reviewed journals.</p>
+        <div class="project-stats">
+          <span>22.5 dB PSNR</span><span>0.89 SSIM</span><span>97.3% accuracy</span><span>99% filter accuracy</span>
+        </div>
         <div class="project-tech">
           <span>Django</span><span>OpenCV</span><span>CNN</span><span>Computer Vision</span>
         </div>
@@ -391,8 +409,22 @@
         <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">Jan 2025 – May 2025 · Sreenidhi Institute of Science and Technology</span>
       </div>
       <div class="project-card">
-        <h3>Spam Mail Detection (Machine Learning)</h3>
-        <p>Preprocessed raw text using NLTK (tokenization, stop-word removal, stemming) and vectorized features for model training. Trained and compared five classification models (Naïve Bayes, SVM, KNN, Decision Tree, Random Forest), evaluating accuracy and precision to identify the most reliable approach, then built and deployed a Streamlit web app serving the trained model and vectorizer for real-time spam classification.</p>
+        <h3>KANs from Scratch: When Do the Scaling Laws Hold?</h3>
+        <p>Independent replication and critique of Liu et al.'s "KAN: Kolmogorov-Arnold Networks" (ICLR 2025). Built a from-scratch KAN implementation directly from the paper's equations and tested its headline scaling-law claims against official pykan and MLP baselines across five toy functions. Found the theoretical error-scaling rate held for simple single-spline KANs but broke down for deeper architectures (42–64% training failures across seeds), and showed the paper's reported advantage over MLPs depends heavily on using LBFGS with grid extension rather than standard Adam training — a result confirmed by also running the official pykan codebase on the same failure cases.</p>
+        <div class="project-tech">
+          <span>Python</span><span>PyTorch</span><span>NumPy</span><span>Statistical Analysis</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/lasyabalaji/Testing-the-Scaling-Claims-of-Kolmogorov-Arnold-Networks-" target="_blank">Code</a>
+        </div>
+        <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">CS6140 Machine Learning Course Project · Northeastern University</span>
+      </div>
+      <div class="project-card">
+        <h3>Spam Mail Detection Using Machine Learning</h3>
+        <p>Email/SMS spam classifier using TF-IDF features (top 3,000 words) and a Multinomial Naive Bayes model, deployed via a Streamlit web app. Preprocessed the SMS Spam Collection dataset (5,572 messages) with tokenization, stop-word removal, and Porter stemming, then compared 12+ algorithms (SVC, KNN, Decision Tree, Logistic Regression, Random Forest, AdaBoost, XGBoost, ensembles, and more) on an 80/20 split. Selected Multinomial Naive Bayes for the app — <strong style="color:var(--ink);">97.1% accuracy with 100% precision</strong> (zero legitimate emails misclassified as spam), prioritizing precision since falsely flagging real mail is the costlier error.</p>
+        <div class="project-stats">
+          <span>97.1% accuracy</span><span>100% precision</span>
+        </div>
         <div class="project-tech">
           <span>Python</span><span>NLTK</span><span>scikit-learn</span><span>Streamlit</span>
         </div>
@@ -412,23 +444,12 @@
         </div>
         <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">May 2024 – Jul 2024 · Sreenidhi Institute of Science and Technology</span>
       </div>
-      <div class="project-card">
-  <h3>KANs from Scratch: When Do the Scaling Laws Hold?</h3>
-  <p>Independent replication and critique of Liu et al.'s "KAN: Kolmogorov-Arnold Networks" (ICLR 2025). Built a from-scratch KAN implementation directly from the paper's equations and tested its headline scaling-law claims against official pykan and MLP baselines across five toy functions. Found the theoretical error-scaling rate held for simple single-spline KANs but broke down for deeper architectures (42–64% training failures across seeds), and showed the paper's reported advantage over MLPs depends heavily on using LBFGS with grid extension rather than standard Adam training — a result confirmed by also running the official pykan codebase on the same failure cases.</p>
-  <div class="project-tech">
-    <span>Python</span><span>PyTorch</span><span>NumPy</span><span>Statistical Analysis</span>
-  </div>
-  <div class="project-links">
-    <a href="https://github.com/lasyabalaji/Testing-the-Scaling-Claims-of-Kolmogorov-Arnold-Networks-" target="_blank">Code</a>
-  </div>
-  <span style="color:var(--ink-soft); font-size:0.78rem; margin-top:10px;">CS6140 Machine Learning Course Project · Northeastern University</span>
-</div>
     </div>
   </section>
 
   <section id="contact">
     <h2 class="section-title">Get In Touch</h2>
-    <p class="contact-text">Open to data and AI/ML roles - always happy to talk about research, projects, or opportunities.</p>
+    <p class="contact-text">Open to data and AI/ML roles — always happy to talk about research, projects, or opportunities.</p>
     <div class="contact-cards">
       <a href="mailto:balaji.sree@northeastern.edu" class="contact-card">balaji.sree@northeastern.edu</a>
       <a href="https://www.linkedin.com/in/sree-lasya-balaji-a0542826a/" target="_blank" class="contact-card">LinkedIn</a>
